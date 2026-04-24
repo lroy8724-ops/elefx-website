@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ele FX - Forex Rebate and Cashback Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa;
+  --bg-soft:#edf1f7;
+  --surface:#ffffff;
+  --navy:#0d2455;
+  --navy-2:#17376f;
+  --gold:#e7a11b;
+  --gold-2:#f0b53a;
+  --gold-bg:#fef4df;
+  --teal:#00897b;
+  --teal-bg:#dff5f1;
+  --red:#d93030;
+  --red-bg:#fdeaea;
+  --text:#101828;
+  --text-2:#384152;
+  --muted:#6b7280;
+  --muted-2:#94a3b8;
+  --border:#dde4ef;
+  --border-2:#cbd5e1;
+  --shadow:0 1px 3px rgba(15,23,42,.07),0 8px 24px rgba(13,36,85,.06);
+  --shadow-lg:0 12px 36px rgba(13,36,85,.14);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Outfit",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:68px;display:flex;align-items:center;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
+}
+.nav-inner{
+  width:min(1320px,100%);
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;align-items:center;gap:28px;
+}
+.logo{
+  display:flex;align-items:center;gap:8px;
+  font-size:21px;font-weight:900;color:var(--navy);
+  letter-spacing:-.5px;white-space:nowrap;
+}
+.brand-text{display:inline-flex;align-items:baseline;gap:0}
+.brand-gx{color:var(--gold)}
+.site-logo{
+  display:block;object-fit:contain;flex-shrink:0;
+}
+.nav-site-logo{
+  width:48px;height:48px;
+}
+.footer-site-logo{
+  width:56px;height:56px;
+}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1}
+.nav-link,.nav-dd>span,.lang-btn{
+  border:none;background:transparent;cursor:pointer;
+  padding:8px 14px;border-radius:10px;
+  font-size:14px;font-weight:600;color:var(--text-2);
+  transition:.18s;
+}
+.nav-link:hover,.nav-dd>span:hover,.lang-btn:hover{background:var(--bg-soft);color:var(--navy)}
+.nav-link.active,.nav-dd>span.active{background:rgba(13,36,85,.06);color:var(--navy)}
+.nav-dd{position:relative}
+.nav-dd>span::after{content:"v";font-size:9px;margin-left:6px;opacity:.5}
+.dropdown{
+  position:absolute;top:calc(100% + 8px);left:0;
+  min-width:220px;padding:8px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:.2s;
+}
+.nav-dd:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a,.dropdown button{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  border:none;background:transparent;cursor:pointer;
+  padding:10px 12px;border-radius:9px;
+  color:var(--text-2);font-size:13px;
+}
+.dropdown a:hover,.dropdown button:hover{background:var(--bg-soft);color:var(--navy)}
+.dd-rebate{
+  font-size:11px;font-weight:800;color:var(--gold);
+  background:var(--gold-bg);padding:2px 8px;border-radius:6px;
+}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-selector .dropdown{left:auto;right:0;min-width:140px}
+.lang-btn{border:1px solid var(--border-2);padding:7px 14px;background:var(--surface)}
+.btn-line,.btn-gold,.btn-hero-main,.btn-hero-alt,.bk-btn,.view-btn{
+  border-radius:10px;cursor:pointer;transition:.2s;
+}
+.btn-line{
+  border:1.5px solid var(--navy-2);
+  color:var(--navy);background:transparent;
+  padding:8px 18px;font-size:13px;font-weight:700;
+}
+.btn-line:hover{background:var(--navy);color:#fff}
+.btn-gold{
+  border:none;background:var(--gold);color:#fff;
+  padding:8px 20px;font-size:13px;font-weight:800;
+  box-shadow:0 4px 16px rgba(231,161,27,.3);
+}
+.btn-gold:hover{background:var(--gold-2);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer}
+.hamburger span{width:22px;height:2px;border-radius:999px;background:var(--navy)}
+.mobile-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;bottom:0;z-index:999;
+  background:#fff;padding:18px;overflow:auto;border-top:1px solid var(--border);
+}
+.mobile-menu.open{display:flex;flex-direction:column;gap:10px}
+.mobile-link,.mobile-menu button{
+  width:100%;text-align:left;border:1px solid var(--border);background:transparent;
+  padding:13px 14px;border-radius:10px;font-size:15px;font-weight:600;color:var(--text-2);
+}
+.mobile-actions{display:flex;gap:10px;margin-top:6px}
+.mobile-actions button{flex:1;text-align:center}
+
+.page{display:none;padding-top:68px}
+.page.active{display:block}
+
+.hero{
+  position:relative;
+  height:630px;
+  padding:0;
+  background:linear-gradient(135deg,#0037a4 0%,#0c52bd 50%,#021950 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 14% 30%,rgba(255,255,255,.09),transparent 30%),
+    radial-gradient(circle at 80% 20%,rgba(231,161,27,.16),transparent 28%),
+    radial-gradient(circle at 76% 80%,rgba(0,137,123,.12),transparent 24%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  width:min(1320px,100%);
+  height:100%;
+  margin:0 auto;
+  padding:15px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch;
+}
+.hero-copy{
+  display:flex;flex-direction:column;justify-content:flex-start;min-height:100%;
+  padding-top:36px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 14px;border-radius:999px;
+  background:rgba(231,161,27,.18);
+  border:1px solid rgba(231,161,27,.35);
+  color:#ffd166;font-size:12px;font-weight:800;
+  margin-bottom:22px;
+}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:#ffd166;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{
+  font-size:clamp(36px,4.6vw,62px);
+  line-height:1.05;letter-spacing:-1.6px;
+  color:#fff;font-weight:900;margin-bottom:14px;
+}
+h1 em{color:var(--gold-2);font-style:normal}
+.hero-sub{max-width:590px;color:rgba(255,255,255,.78);font-size:16px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.btn-hero-main{
+  border:none;background:var(--gold);color:#fff;
+  padding:14px 30px;font-size:15px;font-weight:800;
+  box-shadow:0 8px 24px rgba(231,161,27,.36);
+}
+.btn-hero-main:hover{background:var(--gold-2);transform:translateY(-2px)}
+.btn-hero-alt{
+  border:1.5px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);color:#fff;
+  padding:14px 30px;font-size:15px;font-weight:700;
+}
+.btn-hero-alt:hover{background:rgba(255,255,255,.14)}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stat-num{font-size:24px;font-weight:900;color:var(--gold-2)}
+.hero-stat-label{font-size:11px;letter-spacing:.6px;color:rgba(255,255,255,.5);text-transform:uppercase}
+.hero-visual{
+  position:relative;display:flex;justify-content:center;align-items:flex-start;
+  align-self:stretch;height:100%;padding:15px 22px 15px 0;
+}
+.hero-figure{
+  width:auto;max-width:430px;max-height:calc(100% - 30px);
+  display:block;filter:drop-shadow(0 22px 40px rgba(0,0,0,.2));animation:float 4s ease-in-out infinite
+}
+@keyframes float{50%{transform:translateY(-14px)}}
+.floating-card{
+  position:absolute;background:rgba(255,255,255,.98);
+  border:1px solid rgba(255,255,255,.66);
+  border-radius:16px;padding:14px 18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.16);
+}
+.floating-rebate{top:50%;right:-4px;transform:translateY(-155px);min-width:180px}
+.floating-signal{top:50%;left:-10px;transform:translateY(105px);min-width:168px}
+.fc-label{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.5px;margin-bottom:3px}
+.fc-value{font-size:20px;font-weight:900;color:var(--teal)}
+.fc-sub{font-size:11px;color:var(--muted)}
+.fc-pair{font-size:15px;font-weight:900;color:var(--navy)}
+.fc-dir{font-size:11px;font-weight:800;color:var(--teal)}
+
+.stats-bar{background:var(--navy);border-bottom:3px solid var(--gold)}
+.stats-grid{
+  width:min(1320px,100%);
+  margin:0 auto;
+  padding:0 24px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stats-item{
+  padding:28px 18px;text-align:center;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.stats-item:last-child{border-right:none}
+.stats-item strong{display:block;font-size:35px;line-height:1;font-weight:900;color:var(--gold-2);letter-spacing:-1px}
+.stats-item span{font-size:12px;color:rgba(255,255,255,.56);text-transform:uppercase;letter-spacing:.6px}
+
+section{padding:76px 24px}
+.section-inner{width:min(1320px,100%);margin:0 auto}
+.section-head{margin-bottom:38px}
+.section-head.row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.chip{
+  display:inline-block;
+  padding:3px 14px;border-radius:999px;
+  background:var(--gold-bg);border:1px solid rgba(231,161,27,.22);
+  color:var(--gold);font-size:26px;font-weight:800;letter-spacing:1px;
+  margin-bottom:12px;
+}
+.section-head h2{font-size:23px;color:var(--navy);font-weight:900;letter-spacing:-.8px;margin-bottom:8px}
+.section-head p{color:var(--muted)}
+.view-btn{
+  margin-top:10px;padding:10px 22px;background:#fff;border:1.5px solid var(--navy-2);
+  color:var(--navy);font-size:14px;font-weight:800;box-shadow:var(--shadow);
+}
+.view-btn:hover{background:var(--navy);color:#fff}
+
+.home-brokers-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.broker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.broker-card{
+  position:relative;overflow:hidden;
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);transition:.22s;
+}
+.broker-card::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:6px;
+  background:linear-gradient(90deg,#0f2a62 0%,#f2a31a 55%,#f6c55a 100%);
+  opacity:0;transform:translateY(-100%);transition:opacity .22s ease,transform .22s ease;
+}
+.broker-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.broker-card:hover::before{opacity:1;transform:translateY(0)}
+.broker-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.broker-logo{
+  width:70px;height:70px;
+  display:flex;align-items:center;justify-content:center;overflow:visible;
+}
+.broker-logo img{
+  width:70px;height:70px;object-fit:contain;display:block;
+}
+.broker-name{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.broker-tags{display:flex;gap:6px;flex-wrap:wrap}
+.broker-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px}
+.tag-asic{background:#eaf3ff;color:#1660c7}
+.tag-fca{background:var(--teal-bg);color:#00695c}
+.tag-cysec{background:#f5e8ff;color:#7a27ad}
+.tag-fsa{background:#fff0dd;color:#cf6500}
+.broker-stars{display:flex;gap:2px;margin-bottom:14px}
+.star{
+  width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;line-height:1;color:var(--gold);
+}
+.star.dim{color:#dde3ef}
+.broker-rebate{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;margin-bottom:14px;
+  border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--navy-2));
+}
+.broker-rebate small{display:block;font-size:11px;color:rgba(255,255,255,.55);text-transform:uppercase}
+.broker-rebate strong{font-size:18px;color:var(--gold-2);font-weight:900;white-space:nowrap}
+.broker-rebate span{font-size:11px;color:rgba(255,255,255,.45)}
+.broker-meta{display:flex;gap:14px;margin-bottom:16px}
+.broker-meta small{display:block;font-size:10px;text-transform:uppercase;color:var(--muted-2)}
+.broker-meta strong{font-size:13px;color:var(--text);font-weight:800}
+.bk-btn{
+  width:100%;padding:10px;border:1.5px solid var(--navy-2);background:transparent;
+  color:var(--navy);font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:2px;
+}
+.bk-btn:hover{background:var(--navy);color:#fff}
+.bk-arrow{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:14px;height:14px;
+  margin-left:2px;
+  font-size:14px;line-height:1;
+}
+
+.live-widget{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr);
+}
+.live-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;color:#fff;font-size:15px;font-weight:800;
+  background:linear-gradient(135deg,#091428,#112b61);
+}
+.live-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 10px;border-radius:999px;
+  background:rgba(240,181,58,.16);color:#f0b53a;
+  font-size:11px;font-weight:900;text-transform:uppercase;
+}
+.live-scroll{overflow:hidden;background:linear-gradient(180deg,#fff,#f8fbff);border-top:1px solid var(--border)}
+.live-content{padding:10px 12px}
+.live-item{
+  padding:11px 12px;margin-bottom:10px;
+  background:#fff;border:1px solid #e6edf6;border-radius:11px;
+  box-shadow:0 3px 10px rgba(13,36,85,.04);
+}
+.live-item-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed #e6edf6;
+}
+.live-item-title{font-size:12px;font-weight:900;color:#1565c0}
+.live-item-title.rebate{color:var(--red)}
+.live-platform{
+  font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;
+  background:#f1f5f9;color:#1d2b45;
+}
+.live-platform.xm{background:#e8f1ff;color:#1565c0}
+.live-platform.exness{background:#fef5e4;color:#bf8619}
+.live-row{display:flex;gap:8px;font-size:12px;color:#475569;line-height:1.8}
+.live-row-label{width:56px;flex:0 0 56px;color:#8c97a8}
+.live-amount{font-size:14px;font-weight:900;color:var(--red)}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border-2),transparent);margin:0 24px}
+
+.process-section{background:var(--navy)}
+.process-section .chip{background:rgba(231,161,27,.16);border-color:rgba(231,161,27,.3);color:var(--gold-2)}
+.process-section .section-head h2{color:#fff}
+.process-section .section-head p{color:rgba(255,255,255,.5)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.steps::before{
+  content:"";position:absolute;top:37px;left:calc(16.66% + 18px);right:calc(16.66% + 18px);
+  height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));opacity:.3;
+}
+.step{
+  position:relative;z-index:1;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);padding:32px 26px;
+}
+.step-num{
+  width:58px;height:58px;border-radius:50%;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#fff;font-size:22px;font-weight:900;
+  box-shadow:0 0 0 8px rgba(231,161,27,.15);
+}
+.step h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:10px}
+.step p{font-size:13px;color:rgba(255,255,255,.58)}
+
+.alt-bg{background:var(--bg-soft)}
+.signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:stretch}
+.signal-card{
+  background:#fff;border:1px solid #d9e3f2;border-radius:16px;
+  overflow:hidden;box-shadow:0 8px 28px rgba(13,36,85,.08);transition:.22s;
+  display:flex;flex-direction:column;height:430px;
+}
+.signal-card:hover{transform:translateY(-4px);box-shadow:0 14px 38px rgba(13,36,85,.12)}
+.signal-card.sell .signal-accent{background:#f05454}
+.signal-top{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 16px 12px;
+}
+.signal-pair{font-size:17px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
+.signal-date{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:10px;
+  background:#e8fbf7;color:#0b8c7a;font-size:12px;font-weight:800;white-space:nowrap;
+}
+.signal-date-dot{
+  width:9px;height:9px;border-radius:50%;background:#0b8c7a;
+  box-shadow:0 0 0 4px rgba(11,140,122,.12);
+}
+.signal-accent{height:3px;background:#0b8c7a}
+.signal-body{padding:18px 16px 0;flex:1}
+.signal-summary{font-size:13px;line-height:1.55;color:#202a3b}
+.signal-summary strong{font-weight:800;color:#17213a}
+.signal-levels{margin-top:12px;display:grid;gap:4px}
+.signal-level{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:#202a3b}
+.signal-level-dot{
+  width:18px;height:18px;border-radius:50%;flex:0 0 18px;display:inline-flex;
+  align-items:center;justify-content:center;box-shadow:inset 0 1px 3px rgba(255,255,255,.65),0 2px 4px rgba(0,0,0,.12);
+  margin-top:1px;
+}
+.signal-level-dot.red{background:radial-gradient(circle at 30% 30%,#ffb3b3,#e51e1e 68%)}
+.signal-level-dot.green{background:radial-gradient(circle at 30% 30%,#b8ffb7,#16b52c 68%)}
+.signal-copy{margin-top:14px;color:#202a3b;font-size:13px;line-height:1.55}
+.signal-copy-row{margin-top:8px}
+.signal-copy-label{font-weight:800;color:#17213a}
+.signal-foot{
+  padding:14px 16px 16px;margin-top:16px;background:#f3f6fb;border-top:1px solid #e4eaf4;
+  margin-top:auto;
+}
+.signal-join-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  padding:12px 14px;border:none;border-radius:11px;background:linear-gradient(135deg,#256d9d,#0f5c92);
+  color:#fff;font-size:18px;font-weight:800;box-shadow:0 8px 18px rgba(37,109,157,.22);
+}
+.signal-join-btn:hover{filter:brightness(1.03)}
+.signal-join-note{margin-top:10px;font-size:13px;color:#283243;text-align:center}
+.signal-join-icon{
+  width:32px;height:32px;display:block;object-fit:contain;flex:0 0 32px;
+}
+.signal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.moods{display:flex;gap:8px}
+.mood{
+  padding:6px 16px;border-radius:999px;font-size:12px;font-weight:900;
+  letter-spacing:.4px;
+}
+.mood-bull{background:var(--teal-bg);border:1px solid rgba(0,137,123,.18);color:var(--teal)}
+.mood-neutral{background:var(--gold-bg);border:1px solid rgba(231,161,27,.18);color:var(--gold)}
+.signal-warning{
+  margin-top:20px;padding:12px 16px;border-radius:10px;
+  background:var(--red-bg);border:1px solid rgba(217,48,48,.18);
+  color:var(--red);font-size:12px;
+}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow);transition:.2s;
+}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.feature-icon{
+  width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;margin-bottom:18px;
+}
+.feature-icon svg{
+  width:28px;height:28px;display:block;
+}
+.icon-gold{background:var(--gold-bg);color:var(--gold)}
+.icon-teal{background:var(--teal-bg);color:var(--teal)}
+.icon-navy{background:rgba(13,36,85,.07);color:var(--navy)}
+.feature-card h3{font-size:17px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.feature-card p{font-size:13px;color:var(--muted)}
+
+.broker-page-shell{display:flex;flex-direction:column;gap:26px}
+.broker-page-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  padding:34px 36px;border-radius:26px;overflow:hidden;position:relative;
+  background:
+    radial-gradient(circle at top right,rgba(255,193,7,.18),transparent 28%),
+    linear-gradient(135deg,#16356f 0%,#0c1f46 48%,#09162f 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 20px 50px rgba(12,27,63,.24);
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  border-radius:0;
+  min-height:500px;
+  padding-left:max(36px,calc((100vw - min(1320px,100vw)) / 2 + 36px));
+  padding-right:max(36px,calc((100vw - min(1320px,100vw)) / 2 + 36px));
+  isolation:isolate;
+}
+.broker-page-banner::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:42px 42px;
+  opacity:.5;pointer-events:none;
+}
+.broker-banner-art{
+  position:absolute;left:50%;top:50%;
+  width:min(48vw,620px);max-width:620px;height:auto;display:block;
+  opacity:.28;filter:saturate(.88) brightness(.92) contrast(1.04) drop-shadow(0 24px 48px rgba(0,0,0,.28));
+  pointer-events:none;z-index:0;transform:translate(-50%,-50%) translateZ(0);
+}
+.broker-banner-copy{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:1 1 auto;text-align:center;
+}
+.broker-banner-copy h2{
+  font-size:45px;line-height:1.15;font-weight:900;letter-spacing:-1.2px;
+  color:#fff;margin:0;
+}
+.broker-banner-copy p{
+  margin-top:18px;max-width:none;color:rgba(255,255,255,.78);font-size:20px;line-height:1.5;white-space:nowrap;
+}
+.broker-banner-actions{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:16px;align-items:stretch;
+  flex:0 0 220px;
+}
+.broker-banner-btn{
+  width:100%;padding:15px 24px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;transition:.2s;
+}
+.broker-banner-btn.primary{
+  border:1px solid var(--gold);background:var(--gold);color:#fff;
+  box-shadow:0 16px 26px rgba(231,161,27,.22);
+}
+.broker-banner-btn.primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.broker-banner-btn.secondary{
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;
+}
+.broker-banner-btn.secondary:hover{background:rgba(255,255,255,.18)}
+.broker-page-menu{
+  position:sticky;top:84px;z-index:8;
+  display:flex;gap:10px;overflow:auto;padding:16px 18px;
+  background:rgba(255,255,255,.9);border:1px solid var(--border);
+  border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(10px);
+}
+.broker-page-menu::-webkit-scrollbar{height:0}
+.broker-menu-btn{
+  border:1px solid var(--border-2);background:#fff;color:var(--text-2);
+  padding:12px 16px;border-radius:14px;font-size:13px;font-weight:800;
+  white-space:nowrap;cursor:pointer;transition:.2s;
+}
+.broker-menu-btn.active,.broker-menu-btn:hover{
+  background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-1px);
+}
+.broker-page-list{display:flex;flex-direction:column;gap:22px}
+.broker-showcase{
+  display:flex;flex-direction:column;gap:22px;
+  padding:28px;background:#fff;border:1px solid var(--border);
+  border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.broker-showcase::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--navy),var(--gold-2) 56%,rgba(255,196,77,.55));
+  opacity:0;
+  transition:opacity .24s ease;
+}
+.broker-showcase:hover::before{opacity:1}
+.broker-simple-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.broker-brand{
+  display:flex;align-items:center;gap:16px;
+}
+.broker-brand-logo{
+  width:70px;height:70px;display:flex;align-items:center;justify-content:center;
+  box-shadow:none;overflow:visible;border:none;background:transparent;border-radius:0;
+}
+.broker-brand-logo img{
+  width:70px;height:70px;object-fit:contain;display:block;
+}
+.broker-brand-meta h3{
+  font-size:28px;line-height:1.05;font-weight:900;color:var(--navy);letter-spacing:-.6px;
+}
+.broker-brand-meta p{
+  margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted);
+}
+.broker-side-tags{display:flex;flex-wrap:wrap;gap:8px}
+.broker-side-tag{
+  padding:8px 12px;border-radius:999px;background:#f7faff;
+  border:1px solid rgba(17,58,124,.08);font-size:11px;font-weight:800;
+  color:var(--navy);letter-spacing:.35px;text-transform:uppercase;
+}
+.broker-brand-meta .broker-account-type{
+  display:inline-flex;margin-top:10px;padding:6px 10px;border-radius:999px;
+  background:var(--gold-bg);border:1px solid rgba(231,161,27,.18);
+  color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+}
+.broker-action-buttons{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+}
+.broker-action-btn{
+  min-width:136px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.2s;text-align:center;
+}
+.broker-action-btn.primary{
+  border:1px solid var(--gold);background:var(--gold);color:#fff;
+  box-shadow:0 12px 22px rgba(231,161,27,.22);
+}
+.broker-action-btn.primary:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.broker-action-btn.secondary{
+  border:1px solid var(--navy);background:#fff;color:var(--navy);
+}
+.broker-action-btn.secondary:hover{background:var(--navy);color:#fff}
+.broker-facts{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.broker-fact{
+  padding:14px 16px;border-radius:16px;background:#f8fbff;border:1px solid rgba(17,58,124,.08);
+}
+.broker-fact small{
+  display:block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.8px;
+  color:var(--muted-2);text-transform:uppercase;
+}
+.broker-fact strong{font-size:16px;font-weight:900;color:var(--navy)}
+.broker-params{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+}
+.broker-matrix{
+  border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff;
+}
+.broker-matrix-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;background:#f7faff;border-bottom:1px solid var(--border);
+}
+.broker-matrix-head strong{font-size:15px;font-weight:900;color:var(--navy)}
+.broker-matrix-head span{
+  font-size:11px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;color:var(--muted-2);
+}
+.broker-matrix-table{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.broker-matrix-cell{
+  padding:16px 14px;border-right:1px solid var(--border);text-align:center;
+}
+.broker-matrix-cell:last-child{border-right:none}
+.broker-matrix-cell small{
+  display:block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.8px;
+  color:var(--muted-2);text-transform:uppercase;
+}
+.broker-matrix-cell strong{display:block;font-size:20px;font-weight:900;color:var(--navy)}
+.broker-matrix-cell span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-text h2{font-size:34px;line-height:1.18;font-weight:900;color:var(--navy);letter-spacing:-.8px;margin-bottom:18px}
+.about-text h2 em{color:var(--gold);font-style:normal}
+.about-text p{font-size:15px;color:var(--text-2);margin-bottom:14px}
+.about-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.about-number{background:var(--navy);border-radius:12px;padding:18px;text-align:center}
+.about-number strong{display:block;font-size:26px;color:var(--gold-2);font-weight:900}
+.about-number span{font-size:11px;color:rgba(255,255,255,.56)}
+.contact-list{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.contact-row{
+  display:flex;gap:12px;align-items:center;
+  padding:13px 16px;background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow);
+}
+.contact-icon{
+  width:38px;height:38px;border-radius:10px;background:var(--gold-bg);
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--gold);
+}
+.contact-icon svg{
+  width:20px;height:20px;display:block;
+}
+.contact-row small{display:block;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted-2)}
+.contact-row strong{font-size:13px;font-weight:900;color:var(--navy)}
+.about-visual{display:flex;justify-content:center;align-items:center}
+.about-visual img{
+  display:block;width:min(100%,440px);max-height:560px;object-fit:contain;
+}
+
+footer{background:#0c162a;padding:60px 24px 28px}
+.footer-inner{width:min(1320px,100%);margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:42px}
+.footer-brand{display:flex;flex-direction:column;gap:16px}
+.ft-logo{display:flex;align-items:center;gap:8px;color:#fff;font-size:20px;font-weight:900}
+.footer-desc{max-width:280px;font-size:13px;color:rgba(255,255,255,.5)}
+.footer-socials{display:flex;gap:10px}
+.social{
+  width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.56);
+  font-size:12px;font-weight:800;
+}
+.footer-col h4{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:18px}
+.footer-col a{display:block;padding:5px 0;font-size:13px;color:rgba(255,255,255,.56)}
+.footer-col a:hover{color:var(--gold-2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;flex-direction:column;gap:8px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.4)}
+.footer-risk{font-size:11px;color:rgba(255,255,255,.28)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media (max-width: 940px){
+  .nav-links,.nav-right .btn-line,.nav-right .btn-gold{display:none}
+  .hamburger{display:flex}
+  .hero-inner,.about-grid{grid-template-columns:1fr}
+  .hero{height:auto;min-height:630px}
+  .hero-inner{height:auto;padding:64px 24px}
+  .hero-visual{display:none}
+  .home-brokers-layout,.feature-grid,.steps,.footer-grid{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .broker-grid{grid-template-columns:1fr}
+  .broker-page-banner{flex-direction:column;align-items:center;min-height:auto}
+  .broker-banner-art{
+    left:50%;top:50%;width:min(88vw,480px);opacity:.18;
+  }
+  .broker-params,.broker-facts{grid-template-columns:1fr}
+  .broker-page-menu{top:74px}
+  .broker-simple-top{flex-direction:column}
+  .signal-card{height:auto;min-height:430px}
+  .live-widget{display:block;height:auto !important}
+  .live-scroll{height:260px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-item:nth-child(2){border-right:none}
+}
+@media (max-width: 560px){
+  .hero-actions,.hero-stats,.mobile-actions{flex-direction:column}
+  .stats-grid,.about-numbers,.footer-grid{grid-template-columns:1fr 1fr}
+  .broker-page-banner{padding:26px 22px}
+  .broker-page-menu{padding:12px}
+  .broker-showcase{padding:16px}
+  .broker-brand-logo{width:70px;height:70px}
+  .broker-brand-meta h3{font-size:22px}
+  .broker-banner-copy h2{font-size:34px;line-height:1.2}
+  .broker-banner-copy p{font-size:16px;white-space:normal}
+  .broker-banner-actions{width:100%;flex:0 0 auto}
+  .broker-banner-btn{min-width:0}
+  .broker-action-buttons{width:100%}
+  .broker-action-btn{flex:1 1 0;min-width:0}
+  .broker-matrix-table{grid-template-columns:1fr}
+  .broker-matrix-cell{border-right:none;border-bottom:1px solid var(--border)}
+  .broker-matrix-cell:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" data-page="home"><img class="site-logo nav-site-logo" src="./site-logo.png" alt="EleFX logo"><span class="brand-text">Ele <span class="brand-gx">FX</span></span></a>
+    <div class="nav-links">
+      <button class="nav-link active" data-nav="true" data-page="home">Home</button>
+      <button class="nav-link" data-nav="true" data-page="brokers">Partner Brokers</button>
+      <button class="nav-link" data-nav="true" data-page="signals">Daily Signals</button>
+      <button class="nav-link" data-nav="true" data-page="about">About Us</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-dd lang-selector">
+        <button class="lang-btn" id="langBtn">EN</button>
+        <div class="dropdown">
+          <button data-lang="en">English</button>
+          <button data-lang="zh">CN</button>
+        </div>
+      </div>
+      <button class="btn-line" data-page="about">Login</button>
+      <button class="btn-gold" data-page="about">Register Free</button>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-link" data-page="home">Home</button>
+  <button class="mobile-link" data-page="brokers">Partner Brokers</button>
+  <button class="mobile-link" data-page="signals">Daily Signals</button>
+  <button class="mobile-link" data-page="about">About Us</button>
+  <div class="mobile-actions">
+    <button class="btn-line" data-page="about">Login</button>
+    <button class="btn-gold" data-page="about">Register Free</button>
+  </div>
+</div>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="badge-dot"></span><span>Southeast Asia's #1 Forex Rebate Platform</span></div>
+        <h1>Earn <em>Rebates</em><br>on Every Trade</h1>
+        <p class="hero-sub">Join 15,000+ traders across Malaysia, India and Southeast Asia and get paid back on every lot you trade, every week.</p>
+        <div class="hero-actions">
+          <button class="btn-hero-main" data-page="brokers">Start Earning Rebates</button>
+          <button class="btn-hero-alt" data-page="brokers">View All Brokers</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num">$8.2M+</div><div class="hero-stat-label">Total Rebates Paid</div></div>
+          <div><div class="hero-stat-num">5</div><div class="hero-stat-label">Partner Brokers</div></div>
+          <div><div class="hero-stat-num">$8/lot</div><div class="hero-stat-label">Max Rebate Rate</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-figure" src="./hero-image.png" alt="Ele FX mascot">
+        <div class="floating-card floating-rebate">
+          <div class="fc-label">Today's Rebate Paid</div>
+          <div class="fc-value" id="livePaid">$12,709</div>
+          <div class="fc-sub">Up $340 in the last hour</div>
+        </div>
+        <div class="floating-card floating-signal">
+          <div class="fc-pair">EUR/USD</div>
+          <div class="fc-dir">BUY signal active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stats-item"><strong class="stat-num" data-target="8.2" data-prefix="$" data-suffix="M+">$8.2M+</strong><span class="stat-lbl">Total Rebates Paid</span></div>
+      <div class="stats-item"><strong class="stat-num" data-target="5">5</strong><span class="stat-lbl">Partner Brokers</span></div>
+      <div class="stats-item"><strong class="stat-num" data-target="15000" data-suffix="+">15,000+</strong><span class="stat-lbl">Active Traders</span></div>
+      <div class="stats-item"><strong>Up to $8<span style="font-size:18px;font-weight:600">/lot</span></strong><span class="stat-lbl">Max Rebate Rate</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-head row">
+        <div>
+          <div class="chip">Top Picks</div>
+          <h2>Featured Partner Brokers</h2>
+          <p>Only regulated brokers. Rebates paid every Monday.</p>
+        </div>
+        <button class="view-btn" data-page="brokers">View All 5</button>
+      </div>
+      <div class="home-brokers-layout">
+        <div class="broker-grid" id="homeBrokerGrid"></div>
+        <aside class="live-widget" id="liveWidget">
+          <div class="live-head"><span>New Registrations</span><span class="live-badge">Live</span></div>
+          <div class="live-scroll" id="liveRegScroll"><div class="live-content" id="liveRegContent"></div></div>
+          <div class="live-head"><span>Yesterday's Rebates</span><span class="live-badge">Top</span></div>
+          <div class="live-scroll" id="liveRebateScroll"><div class="live-content" id="liveRebateContent"></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="process-section">
+    <div class="section-inner">
+      <div class="section-head" style="text-align:center">
+        <div class="chip">Simple Process</div>
+        <h2>How Rebates Work</h2>
+        <p>Start earning cashback in 3 steps. No extra cost, no hidden fees.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Register via Our Link</h3><p>Open a trading account with any partner broker via our exclusive referral link in under 5 minutes.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Trade as Normal</h3><p>Trade Forex, Gold and Indices exactly as you normally would. Every lot automatically generates rebates.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Receive Weekly Payouts</h3><p>Rebates are calculated and sent every Monday through bank transfer, USDT or local e-wallets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div class="section-head row">
+        <div>
+          <div class="chip">Live Signals</div>
+          <h2>Today's Trading Signals</h2>
+          <p>Updated daily at 08:00 SGT. For reference only.</p>
+        </div>
+        <button class="view-btn" data-page="signals">View All</button>
+      </div>
+      <div class="signal-grid" id="homeSignalGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-head" style="text-align:center">
+        <div class="chip">Why Ele FX</div>
+        <h2>The Elephant Never Forgets a Pip</h2>
+        <p>We track every trade and every spread so you get every cent of rebate you deserve.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal"><div class="feature-icon icon-gold"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.5a3.5 3.5 0 0 1 3.5-3.5H15a4 4 0 0 1 4 4V16h-2.5v-3H13v3H8v-4.5H5.5A1.5 1.5 0 0 1 4 10V8.5A1.5 1.5 0 0 1 5.5 7H8"/><path d="M8 11.5H6.2"/><path d="M9 16v1.5"/><path d="M16 16v1.5"/><circle cx="10" cy="9" r="0.8" fill="#1f2937" stroke="none"/></g></svg></div><h3>100% Trade Tracked</h3><p>Our system automatically captures every lot you trade so you never miss a single cent of rebate.</p></div>
+        <div class="feature-card reveal"><div class="feature-icon icon-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13h5l-1.5 9L19 10h-5l-.5-8Z" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>Weekly Payouts</h3><p>Rebates are calculated and transferred every Monday with support for multiple withdrawal methods.</p></div>
+        <div class="feature-card reveal"><div class="feature-icon icon-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 18.5 5v6.2c0 4.4-2.6 7.9-6.5 9.8-3.9-1.9-6.5-5.4-6.5-9.8V5L12 2.8Z" fill="#ef4444" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.4v9.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 18.6h.01" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Regulated Brokers Only</h3><p>We partner with regulated brokers only, including ASIC, FCA, CySEC and FSA licensed names.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-brokers">
+  <section style="padding-top:0">
+    <div class="section-inner">
+      <div class="broker-page-shell">
+        <div class="broker-page-banner reveal">
+          <img class="broker-banner-art" src="./broker-bg-art.png" alt="" aria-hidden="true">
+          <div class="broker-banner-copy">
+            <h2>“交易不止是盈亏，<br>更是成本的博弈。”</h2>
+            <p>“加入 Ele FX，您可以拿回高达 50% 的交易成本，让盈利翻倍。”</p>
+          </div>
+          <div class="broker-banner-actions">
+            <button class="broker-banner-btn primary" type="button">Join EleFX</button>
+            <button class="broker-banner-btn secondary" type="button">Get Rabate</button>
+          </div>
+        </div>
+        <div class="broker-page-menu reveal" id="brokerQuickMenu"></div>
+        <div class="broker-page-list" id="pmjBrokerList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-signals">
+  <section style="padding-top:96px">
+    <div class="section-inner">
+      <div class="signal-header">
+        <div>
+          <div class="chip">Daily Signals</div>
+          <h2 style="font-size:34px;font-weight:900;color:var(--navy);letter-spacing:-.8px;margin-bottom:6px">Today's Trading Signals</h2>
+          <p style="color:var(--muted);font-size:13px" id="signalDate"></p>
+        </div>
+        <div class="moods">
+          <span class="mood mood-bull">Bullish Bias</span>
+          <span class="mood mood-neutral">USD Mixed</span>
+        </div>
+      </div>
+      <div class="signal-warning">Risk Warning: Trading signals are for reference only and do not constitute financial advice. Always apply proper risk management.</div>
+      <div class="signal-grid" id="allSignalGrid" style="margin-top:24px"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-about">
+  <section style="padding-top:96px">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="chip">About Us</div>
+          <h2>Built for <em>Southeast Asian</em> Traders</h2>
+          <p>Ele FX is a professional forex rebate platform built to help traders across Malaysia, India and Southeast Asia earn back part of the spreads and commissions they pay to brokers.</p>
+          <p>We partner with regulated brokers and help traders receive cashback weekly while keeping the experience simple and transparent.</p>
+          <div class="about-numbers">
+            <div class="about-number"><strong>5+</strong><span>Years Experience</span></div>
+            <div class="about-number"><strong>12</strong><span>Countries Served</span></div>
+            <div class="about-number"><strong>5</strong><span>Brokers Vetted</span></div>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m5.4 7.1 5.7 5a1.4 1.4 0 0 0 1.8 0l5.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><small>Email</small><strong>support@elefx.com</strong></div></div>
+            <div class="contact-row"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21 5.5 3.8 12.2c-.8.3-.8 1.4 0 1.7l4.4 1.5 1.5 4.4c.3.8 1.4.8 1.7 0L18 2.6c.3-.9-.6-1.8-1.5-1.5Z" fill="currentColor"/><path d="m8.2 15.4 4.8-4.8" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><small>Telegram</small><strong>@EleFX_Official</strong></div></div>
+            <div class="contact-row"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.1 5.2A8.9 8.9 0 0 0 5 16l-1 3.6 3.7-1A8.9 8.9 0 1 0 19.1 5.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 8.8c.2-.3.4-.4.7-.4h.5c.2 0 .4.1.5.3l.9 2c.1.3.1.6-.1.8l-.7.8c.7 1.3 1.8 2.3 3.1 3l.7-.7c.2-.2.5-.3.8-.1l2 .9c.2.1.3.3.3.5v.5c0 .3-.1.5-.4.7-.7.4-1.6.5-2.4.2-1.5-.5-2.8-1.4-4-2.6-1.2-1.2-2.1-2.5-2.6-4-.3-.8-.2-1.7.2-2.4Z" fill="currentColor"/></svg></div><div><small>WhatsApp</small><strong>+60 12-345 6789</strong></div></div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <img src="./about-figure.png" alt="Ele FX about illustration">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="ft-logo"><img class="site-logo footer-site-logo" src="./site-logo.png" alt="EleFX logo"><span class="brand-text">Ele <span class="brand-gx">FX</span></span></div>
+        <p class="footer-desc">Southeast Asia's trusted forex rebate platform. Earn cashback on every trade with regulated brokers.</p>
+        <div class="footer-socials">
+          <div class="social">TG</div>
+          <div class="social">WA</div>
+          <div class="social">FB</div>
+          <div class="social">IG</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="brokers">Partner Brokers</a>
+        <a href="#" data-page="signals">Daily Signals</a>
+        <a href="#" data-page="about">About Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Top Brokers</h4>
+        <div id="footerBrokerLinks"></div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">support@elefx.com</a>
+        <a href="#">@EleFX_Official</a>
+        <a href="#">WhatsApp Support</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">Copyright 2025 Ele FX - elefx.com. All rights reserved.</div>
+      <div class="footer-risk">Risk Warning: Forex and CFD trading carries a high level of risk. Rebate rates shown are indicative and subject to broker terms. Ele FX does not provide investment advice.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const brokers = [
+  { name:"Exness", menuLabel:"Exness", profileName:"Exness", init:"EX", color:"#1565c0", logo:"./broker-exness.png", rebate:7.0, rating:5, reg:"FCA", regLabel:"FCA / CySEC", country:"Cyprus", leverage:"1：2000", deposit:"100USD", platform:"Standard", spread:"EUR/USD 1.0" },
+  { name:"XM", menuLabel:"XM", profileName:"XM", init:"XM", color:"#1b5e20", logo:"./broker-xm.png", rebate:5.6, rating:4, reg:"FSC", regLabel:"FSC", country:"Cyprus", leverage:"1：1000", deposit:"5USD", platform:"Standard", spread:"EUR/USD 1.6" },
+  { name:"ZFX", menuLabel:"ZFX", profileName:"ZFX", init:"ZF", color:"#7b1fa2", logo:"./broker-zfx.png", rebate:5.2, rating:4, reg:"FCA", regLabel:"FCA", country:"London, UK", leverage:"1：2000", deposit:"100USD", platform:"Standard", spread:"EUR/USD 1.3" },
+  { name:"CPT", menuLabel:"CPT", profileName:"CPT Markets Limited", init:"CP", color:"#c62828", logo:"./broker-cpt.png", rebate:5.0, rating:4, reg:"FCA", regLabel:"FCA", country:"London, UK", leverage:"1：1000", deposit:"500USD", platform:"Standard", spread:"EUR/USD 1.5" },
+  { name:"GTC", menuLabel:"GTC", profileName:"GTCFX", init:"GT", color:"#283593", logo:"./broker-gtc.png", rebate:4.8, rating:4, reg:"FCA", regLabel:"FCA", country:"United Arab Emirates", leverage:"1：2000", deposit:"100USD", platform:"Standard", spread:"EUR/USD 1.0" }
+];
+
+const signals = [
+  {
+    pair:"EUR/USD",
+    date:"2026-04-18",
+    trend:"Short-term momentum remains bullish.",
+    currentPrice:"1.08450",
+    resistance:"1.08920 / 1.09200",
+    support:"1.07900 / 1.07650",
+    action:"Wait for a clean breakout and buy on confirmation.",
+    reason:"Price is holding above support while buyers continue to defend intraday pullbacks.",
+    tone:"buy"
+  },
+  {
+    pair:"XAU/USD",
+    date:"2026-04-18",
+    trend:"Gold remains bullish but resistance is nearby.",
+    currentPrice:"2318.50",
+    resistance:"2338.00 / 2355.00",
+    support:"2295.00 / 2282.00",
+    action:"Stay patient and look for follow-through above resistance.",
+    reason:"The broader structure is strong, but entries are safer after a confirmed break.",
+    tone:"sell"
+  },
+  {
+    pair:"GBP/USD",
+    date:"2026-04-18",
+    trend:"Near-term range trading with downward pressure.",
+    currentPrice:"1.26800",
+    resistance:"1.27350 / 1.27600",
+    support:"1.25900 / 1.25550",
+    action:"Fade weak rallies while price stays below resistance.",
+    reason:"Sellers are repeatedly active near the upper band and momentum has softened.",
+    tone:"buy"
+  },
+  {
+    pair:"USD/JPY",
+    date:"2026-04-18",
+    trend:"Still constructive but slightly overextended.",
+    currentPrice:"154.200",
+    resistance:"155.100 / 155.500",
+    support:"153.400 / 152.900",
+    action:"Watch for pullbacks into support before considering longs.",
+    reason:"Trend is intact, but chasing the move at highs carries weaker risk-reward.",
+    tone:"sell"
+  }
+];
+
+const regClass = { ASIC:"tag-asic", FCA:"tag-fca", CySEC:"tag-cysec", FSA:"tag-fsa", FSC:"tag-fsa" };
+const livePlatforms = ["CPT","ZFX","XM","GTC","Exness"];
+const firstNames = ["Budi","Siti","Agus","Somchai","Mali","Kanya","Nguyen","Tran","Le","Juan","Maria","Jose","Ahmad","Nur","Muhammad","Wei","Chen","Lin","Putra","Dewi"];
+const lastNames = ["Santos","Reyes","Cruz","Wijaya","Lim","Tan","Lee","Rahman","Abdullah","Sari","Setiawan","Pratama","Wong","Goh","Ong"];
+const emails = ["gmail.com","yahoo.com","hotmail.com"];
+const brokerProfileLookup = {
+  "Exness": {
+    profileName:"Exness",
+    country:"Cyprus",
+    founded:"2008",
+    laws:"FCA / CySEC",
+    summary:"FCA and CySEC regulated broker operated from Cyprus since 2008, with standard-account spreads and commission rebates aligned to your partnership terms.",
+    accountType:"Standard Account",
+    spreads:{
+      title:"Standard Account Spread",
+      note:"Spread",
+      xau:{ value:"2.0", detail:"XAU/USD spread" },
+      eur:{ value:"1.0", detail:"EUR/USD spread" },
+      btc:{ value:"3.0", detail:"BTC/USD spread" }
+    },
+    fees:{
+      title:"Standard Account Commission Rebate",
+      note:"Commission Rebate",
+      xau:{ value:"30%", detail:"XAU/USD rebate" },
+      eur:{ value:"30%", detail:"EUR/USD rebate" },
+      btc:{ value:"30%", detail:"BTC/USD rebate" }
+    }
+  },
+  "XM": {
+    profileName:"XM",
+    country:"Cyprus",
+    founded:"2009",
+    laws:"FSC",
+    summary:"Cyprus-based XM has operated since 2009 under FSC regulation, with standard-account spreads and commission rebates based on your supplied partner setup.",
+    accountType:"Standard Account",
+    spreads:{
+      title:"Standard Account Spread",
+      note:"Spread",
+      xau:{ value:"4.0", detail:"XAU/USD spread" },
+      eur:{ value:"1.6", detail:"EUR/USD spread" },
+      btc:{ value:"4.0", detail:"BTC/USD spread" }
+    },
+    fees:{
+      title:"Standard Account Commission Rebate",
+      note:"Commission Rebate",
+      xau:{ value:"10$", detail:"XAU/USD rebate" },
+      eur:{ value:"6$", detail:"EUR/USD rebate" },
+      btc:{ value:"1$", detail:"BTC/USD rebate" }
+    }
+  },
+  "ZFX": {
+    profileName:"ZFX",
+    country:"London, UK",
+    founded:"2010",
+    laws:"FCA",
+    summary:"London-based ZFX has operated since 2010 with FCA regulation, and this profile uses the spread and commission rebate values you provided.",
+    accountType:"Standard Account",
+    spreads:{
+      title:"Standard Account Spread",
+      note:"Spread",
+      xau:{ value:"3.5", detail:"XAU/USD spread" },
+      eur:{ value:"1.3", detail:"EUR/USD spread" },
+      btc:{ value:"3.5", detail:"BTC/USD spread" }
+    },
+    fees:{
+      title:"Standard Account Commission Rebate",
+      note:"Commission Rebate",
+      xau:{ value:"13$", detail:"XAU/USD rebate" },
+      eur:{ value:"30%", detail:"EUR/USD rebate" },
+      btc:{ value:"10$", detail:"BTC/USD rebate" }
+    }
+  },
+  "CPT": {
+    profileName:"CPT Markets Limited",
+    country:"London, UK",
+    founded:"2008",
+    laws:"FCA",
+    summary:"CPT Markets Limited is shown here using your FCA, London and 2008 operating profile, with the standard-account spread and rebate schedule you listed.",
+    accountType:"Standard Account",
+    spreads:{
+      title:"Standard Account Spread",
+      note:"Spread",
+      xau:{ value:"4.5", detail:"XAU/USD spread" },
+      eur:{ value:"1.5", detail:"EUR/USD spread" },
+      btc:{ value:"4.5", detail:"BTC/USD spread" }
+    },
+    fees:{
+      title:"Standard Account Commission Rebate",
+      note:"Commission Rebate",
+      xau:{ value:"13$", detail:"XAU/USD rebate" },
+      eur:{ value:"6$", detail:"EUR/USD rebate" },
+      btc:{ value:"13$", detail:"BTC/USD rebate" }
+    }
+  },
+  "GTC": {
+    profileName:"GTCFX",
+    country:"United Arab Emirates",
+    founded:"2008",
+    laws:"FCA",
+    summary:"GTCFX is configured here as your FCA-regulated London broker operating since 2008, using the exact standard-account spread and rebate figures you sent.",
+    accountType:"Standard Account",
+    spreads:{
+      title:"Standard Account Spread",
+      note:"Spread",
+      xau:{ value:"1.9", detail:"XAU/USD spread" },
+      eur:{ value:"1", detail:"EUR/USD spread" },
+      btc:{ value:"30", detail:"BTC/USD spread" }
+    },
+    fees:{
+      title:"Standard Account Commission Rebate",
+      note:"Commission Rebate",
+      xau:{ value:"8$", detail:"XAU/USD rebate" },
+      eur:{ value:"8$", detail:"EUR/USD rebate" },
+      btc:{ value:"8$", detail:"BTC/USD rebate" }
+    }
+  }
+};
+const brokerProfiles = brokers.map(function(broker) {
+  return Object.assign({}, broker, brokerProfileLookup[broker.name] || {
+    country:"Global",
+    founded:"2010",
+    laws:broker.reg,
+    summary:"Regulated broker with active trading support and competitive pricing across major instruments.",
+    spreads:{
+      title:"Core Spreads",
+      note:"Average live conditions",
+      xau:{ value:"15.0", detail:"Gold spread pts" },
+      eur:{ value:"0.3", detail:"EUR/USD pips" },
+      btc:{ value:"30", detail:"BTC/USD points" }
+    },
+    fees:{
+      title:"Trading Fees",
+      note:"Typical live account",
+      xau:{ value:"$0", detail:"Gold commission" },
+      eur:{ value:"$7", detail:"FX round turn" },
+      btc:{ value:"$0", detail:"Crypto markup" }
+    }
+  });
+});
+
+function brokerCardHTML(broker) {
+  const cardName = broker.menuLabel || broker.name;
+  const platformLabel = broker.platform.indexOf("/") > -1 ? broker.platform.split("/")[0] + "+" : broker.platform;
+  const stars = [1,2,3,4,5].map(function(i) {
+    return '<span class="star' + (i > broker.rating ? ' dim' : '') + '">&#9733;</span>';
+  }).join("");
+  return '' +
+    '<article class="broker-card reveal" data-reg="' + broker.reg + '" data-rebate="' + broker.rebate + '" data-rating="' + broker.rating + '" data-deposit="' + (parseFloat(broker.deposit.replace(/[^0-9.]/g,"")) || 0) + '">' +
+      '<div class="broker-top">' +
+        '<div class="broker-logo"><img src="' + broker.logo + '" alt="' + cardName + ' logo"></div>' +
+        '<div>' +
+          '<div class="broker-name">' + cardName + '</div>' +
+          '<div class="broker-tags"><span class="broker-tag ' + (regClass[broker.reg] || 'tag-fsa') + '">' + (broker.regLabel || broker.reg) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="broker-stars">' + stars + '</div>' +
+      '<div class="broker-rebate"><div><small>' + broker.country + '</small></div><div><strong>Lever ' + broker.leverage + '</strong></div></div>' +
+      '<div class="broker-meta">' +
+        '<div><small>Min Deposit</small><strong>' + broker.deposit + '</strong></div>' +
+        '<div><small>Spread</small><strong>' + broker.spread + '</strong></div>' +
+        '<div><small>Platform</small><strong>' + platformLabel + '</strong></div>' +
+      '</div>' +
+      '<button class="bk-btn"><span>Get Rebate with ' + cardName + '</span><span class="bk-arrow" aria-hidden="true">&rarr;</span></button>' +
+    '</article>';
+}
+
+function signalCardHTML(signal) {
+  const isSell = signal.tone === "sell";
+  return '' +
+    '<article class="signal-card reveal' + (isSell ? ' sell' : '') + '">' +
+      '<div class="signal-top">' +
+        '<div class="signal-pair">' + signal.pair + '</div>' +
+        '<div class="signal-date"><span class="signal-date-dot"></span>' + signal.date + '</div>' +
+      '</div>' +
+      '<div class="signal-accent"></div>' +
+      '<div class="signal-body">' +
+        '<div class="signal-summary">' +
+          '<div><strong>Trend:</strong> ' + signal.trend + '</div>' +
+          '<div><strong>Current price:</strong> ' + signal.currentPrice + '</div>' +
+        '</div>' +
+        '<div class="signal-levels">' +
+          '<div class="signal-level"><span class="signal-level-dot red"></span><span>Resistance: ' + signal.resistance + '</span></div>' +
+          '<div class="signal-level"><span class="signal-level-dot green"></span><span>Support: ' + signal.support + '</span></div>' +
+        '</div>' +
+        '<div class="signal-copy">' +
+          '<div class="signal-copy-row"><span class="signal-copy-label">Action:</span> ' + signal.action + '</div>' +
+          '<div class="signal-copy-row"><span class="signal-copy-label">Reason:</span> ' + signal.reason + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="signal-foot">' +
+        '<a class="signal-join-btn" href="https://t.me/elefx8" target="_blank" rel="noopener noreferrer"><img class="signal-join-icon" src="./telegramlogo.png" alt="Telegram"><span>Join Telegram Group</span></a>' +
+        '<div class="signal-join-note">Join telegram for real-time market updates.</div>' +
+      '</div>' +
+    '</article>';
+}
+
+function randomItem(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function generateLiveData() {
+  const today = new Date();
+  const date = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
+  const registrations = Array.from({ length: 20 }, function() {
+    const first = randomItem(firstNames);
+    const last = randomItem(lastNames);
+    const local = (first + last + Math.floor(Math.random() * 999)).toLowerCase();
+    return {
+      name: first + ' **',
+      email: local.slice(0, Math.min(4, local.length)) + '**@' + randomItem(emails),
+      platform: randomItem(livePlatforms),
+      date: date
+    };
+  });
+  const rebates = Array.from({ length: 36 }, function() {
+    const amount = Math.random() < 0.95 ? (Math.random() * 1950 + 50) : (Math.random() * 3000 + 2000);
+    return {
+      name: randomItem(firstNames) + ' **',
+      platform: randomItem(livePlatforms),
+      amount: amount.toFixed(2)
+    };
+  });
+  return { registrations: registrations, rebates: rebates };
+}
+
+function livePlatformClass(name) {
+  if (name === "XM") return "xm";
+  if (name === "Exness") return "exness";
+  return "";
+}
+
+function renderLiveWidget() {
+  const regTarget = document.getElementById("liveRegContent");
+  const rebateTarget = document.getElementById("liveRebateContent");
+  const liveData = generateLiveData();
+
+  regTarget.innerHTML = liveData.registrations.map(function(item) {
+    return '' +
+      '<div class="live-item">' +
+        '<div class="live-item-head"><div class="live-item-title">New account</div><div class="live-platform ' + livePlatformClass(item.platform) + '">' + item.platform + '</div></div>' +
+        '<div class="live-row"><span class="live-row-label">Name</span><span>' + item.name + '</span></div>' +
+        '<div class="live-row"><span class="live-row-label">Email</span><span>' + item.email + '</span></div>' +
+        '<div class="live-row"><span class="live-row-label">Date</span><span>' + item.date + '</span></div>' +
+      '</div>';
+  }).join("");
+  regTarget.innerHTML += regTarget.innerHTML;
+
+  rebateTarget.innerHTML = liveData.rebates.map(function(item) {
+    return '' +
+      '<div class="live-item">' +
+        '<div class="live-item-head"><div class="live-item-title rebate">Commission paid</div><div class="live-platform ' + livePlatformClass(item.platform) + '">' + item.platform + '</div></div>' +
+        '<div class="live-row"><span class="live-row-label">Name</span><span>' + item.name + '</span></div>' +
+        '<div class="live-row"><span class="live-row-label">Amount</span><span class="live-amount">' + item.amount + ' USD</span></div>' +
+      '</div>';
+  }).join("");
+  rebateTarget.innerHTML += rebateTarget.innerHTML;
+}
+
+function autoScroll(wrapperId, contentId, speed) {
+  const wrapper = document.getElementById(wrapperId);
+  const content = document.getElementById(contentId);
+  if (!wrapper || !content || wrapper.dataset.ready === "true") return;
+  wrapper.dataset.ready = "true";
+  let offset = 0;
+  let paused = false;
+  wrapper.addEventListener("mouseenter", function() { paused = true; });
+  wrapper.addEventListener("mouseleave", function() { paused = false; });
+  function tick() {
+    if (!paused) {
+      offset += speed;
+      if (offset >= content.scrollHeight / 2) offset = 0;
+      wrapper.scrollTop = offset;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function syncLiveHeight() {
+  const grid = document.getElementById("homeBrokerGrid");
+  const widget = document.getElementById("liveWidget");
+  if (!grid || !widget) return;
+  if (window.innerWidth <= 940) {
+    widget.style.height = "";
+    return;
+  }
+  widget.style.height = grid.offsetHeight + "px";
+}
+
+function renderFooterBrokers() {
+  document.getElementById("footerBrokerLinks").innerHTML = brokers.slice(0, 5).map(function(broker) {
+    return '<a href="#" data-page="brokers">' + broker.name + '</a>';
+  }).join("");
+}
+
+function brokerSlug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function brokerMenuHTML(broker, index) {
+  return '<button class="broker-menu-btn' + (index === 0 ? ' active' : '') + '" data-broker-jump="' + brokerSlug(broker.name) + '">' + (broker.menuLabel || broker.name) + '</button>';
+}
+
+function brokerMatrixHTML(block) {
+  return '' +
+    '<div class="broker-matrix">' +
+      '<div class="broker-matrix-head">' +
+        '<strong>' + block.title + '</strong>' +
+        '<span>' + block.note + '</span>' +
+      '</div>' +
+      '<div class="broker-matrix-table">' +
+        '<div class="broker-matrix-cell"><small>XAU/USD</small><strong>' + block.xau.value + '</strong><span>' + block.xau.detail + '</span></div>' +
+        '<div class="broker-matrix-cell"><small>EUR/USD</small><strong>' + block.eur.value + '</strong><span>' + block.eur.detail + '</span></div>' +
+        '<div class="broker-matrix-cell"><small>BTC/USD</small><strong>' + block.btc.value + '</strong><span>' + block.btc.detail + '</span></div>' +
+      '</div>' +
+    '</div>';
+}
+
+function brokerRowHTML(broker) {
+  const titleName = broker.profileName || broker.name;
+  return '' +
+    '<article class="broker-showcase reveal" id="broker-row-' + brokerSlug(broker.name) + '">' +
+      '<div class="broker-simple-top">' +
+        '<div class="broker-brand">' +
+          '<div class="broker-brand-logo"><img src="' + broker.logo + '" alt="' + titleName + ' logo"></div>' +
+          '<div class="broker-brand-meta">' +
+            '<h3>' + titleName + '</h3>' +
+            '<span class="broker-account-type">' + broker.accountType + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="broker-action-buttons">' +
+          '<button class="broker-action-btn primary" type="button">Get Rebate</button>' +
+          '<button class="broker-action-btn secondary" type="button">View More</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="broker-facts">' +
+        '<div class="broker-fact"><small>Regulation</small><strong>' + broker.laws + '</strong></div>' +
+        '<div class="broker-fact"><small>Country</small><strong>' + broker.country + '</strong></div>' +
+        '<div class="broker-fact"><small>Operating Since Year</small><strong>' + broker.founded + '</strong></div>' +
+      '</div>' +
+      '<div class="broker-params">' +
+        brokerMatrixHTML(broker.spreads) +
+        brokerMatrixHTML(broker.fees) +
+      '</div>' +
+    '</article>';
+}
+
+function renderBrokerPage() {
+  const menu = document.getElementById("brokerQuickMenu");
+  const list = document.getElementById("pmjBrokerList");
+  if (!menu || !list) return;
+  menu.innerHTML = brokerProfiles.slice(0, 5).map(brokerMenuHTML).join("");
+  list.innerHTML = brokerProfiles.map(brokerRowHTML).join("");
+  observeReveals(menu);
+  observeReveals(list);
+}
+
+function renderBrokers() {
+  document.getElementById("homeBrokerGrid").innerHTML = brokers.slice(0, 6).map(brokerCardHTML).join("");
+  renderBrokerPage();
+  observeReveals(document.getElementById("homeBrokerGrid"));
+}
+
+function renderSignals() {
+  document.getElementById("homeSignalGrid").innerHTML = signals.slice(0, 4).map(signalCardHTML).join("");
+  document.getElementById("allSignalGrid").innerHTML = signals.map(signalCardHTML).join("");
+  observeReveals(document.getElementById("homeSignalGrid"));
+  observeReveals(document.getElementById("allSignalGrid"));
+}
+
+function renderDate() {
+  const now = new Date();
+  document.getElementById("signalDate").textContent = now.toLocaleDateString("en-GB", {
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+  }) + " - Updated daily at 08:00 SGT. For reference only.";
+}
+
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.remove("active");
+  });
+  const nextPage = document.getElementById("page-" + name);
+  nextPage.classList.add("active");
+  document.querySelectorAll("[data-nav='true']").forEach(function(el) {
+    el.classList.remove("active");
+  });
+  document.querySelectorAll("[data-nav='true'][data-page='" + name + "']").forEach(function(el) {
+    el.classList.add("active");
+  });
+  document.getElementById("mobileMenu").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(function() {
+    resetReveals(nextPage);
+  }, 60);
+}
+
+let revealObserver = null;
+
+function observeReveals(scope) {
+  const root = scope || document;
+  const items = root.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window) || !revealObserver) {
+    items.forEach(function(el) {
+      el.classList.add("visible");
+    });
+    return;
+  }
+
+  items.forEach(function(el, index) {
+    if (el.dataset.revealBound === "1") return;
+    el.dataset.revealBound = "1";
+    el.style.transitionDelay = Math.min(index * 60, 240) + "ms";
+    revealObserver.observe(el);
+  });
+}
+
+function resetReveals(scope) {
+  if (!scope) return;
+
+  scope.querySelectorAll(".reveal").forEach(function(el) {
+    el.classList.remove("visible");
+    el.dataset.revealBound = "";
+    el.style.transitionDelay = "";
+    if (revealObserver) {
+      revealObserver.unobserve(el);
+    }
+  });
+
+  observeReveals(scope);
+}
+
+function initRevealObserver() {
+  if (!("IntersectionObserver" in window)) {
+    observeReveals(document);
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.08 });
+
+  observeReveals(document.getElementById("page-home"));
+}
+
+function initStatsCountup() {
+  const stats = document.querySelectorAll(".stat-num[data-target]");
+  if (!stats.length) return;
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+
+      const el = entry.target;
+      const target = parseFloat(el.dataset.target);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      let current = 0;
+      const increment = target / (2000 / 16);
+
+      const timer = setInterval(function() {
+        current = Math.min(current + increment, target);
+
+        let display;
+        if (target >= 10000) {
+          display = Math.round(current).toLocaleString();
+        } else if (target < 100) {
+          display = current.toFixed(1);
+        } else {
+          display = Math.round(current);
+        }
+
+        el.textContent = prefix + display + suffix;
+
+        if (current >= target) {
+          clearInterval(timer);
+        }
+      }, 16);
+
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.3 });
+
+  stats.forEach(function(el) {
+    observer.observe(el);
+  });
+}
+
+function bindEvents() {
+  document.querySelectorAll("[data-page]").forEach(function(el) {
+    el.addEventListener("click", function(event) {
+      event.preventDefault();
+      showPage(el.dataset.page);
+    });
+  });
+
+  document.addEventListener("click", function(event) {
+    const jumpBtn = event.target.closest("[data-broker-jump]");
+    if (!jumpBtn) return;
+    document.querySelectorAll(".broker-menu-btn").forEach(function(btn) {
+      btn.classList.toggle("active", btn === jumpBtn);
+    });
+    const target = document.getElementById("broker-row-" + jumpBtn.dataset.brokerJump);
+    if (!target) return;
+    const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 118;
+    window.scrollTo({ top: offsetTop, behavior:"smooth" });
+  });
+
+  document.getElementById("hamburger").addEventListener("click", function() {
+    document.getElementById("mobileMenu").classList.toggle("open");
+  });
+
+  document.getElementById("langBtn").addEventListener("click", function() {
+    this.textContent = this.textContent === "EN" ? "CN" : "EN";
+  });
+
+  window.addEventListener("resize", syncLiveHeight);
+}
+
+function init() {
+  initRevealObserver();
+  renderFooterBrokers();
+  renderBrokers();
+  renderSignals();
+  renderLiveWidget();
+  renderDate();
+  bindEvents();
+  autoScroll("liveRegScroll", "liveRegContent", 0.35);
+  autoScroll("liveRebateScroll", "liveRebateContent", 0.42);
+  syncLiveHeight();
+  initStatsCountup();
+}
+
+init();
+</script>
+</body>
+</html>
